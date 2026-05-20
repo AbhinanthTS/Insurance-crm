@@ -47,7 +47,16 @@ def user_logout(request):
 # admindashboard
 @login_required
 def admindashboard(request):
-    return render(request,'adminDashboard.html')
+    total_agents = Agent.objects.count()
+    total_campaigns = Campaign.objects.count()
+
+    context = {
+        'total_agents': total_agents,
+        'total_campaigns': total_campaigns,
+
+    }
+
+    return render(request,'adminDashboard.html',context)
 
 # admin profile
 @login_required
@@ -174,7 +183,15 @@ def addAgent1(request):
 
 # Agent Dashboard
 def dashboardAgent(request):
-    return render(request,'dashboardAgent.html')
+    total_client=Client.objects.count()
+    total_campaign=Campaign.objects.count()
+
+    context={
+        'total_client':total_client,
+        'total_campaign':total_campaign
+
+    }
+    return render(request,'dashboardAgent.html',context)
 
 
 # view all agents

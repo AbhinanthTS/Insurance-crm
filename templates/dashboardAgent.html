@@ -4,7 +4,9 @@
 {% block content %}
 
 <style>
-    
+    h2{
+        color: yellow;
+    }
 </style>
 
 <div class="container-fluid">
@@ -26,7 +28,7 @@
                             <div class="card-body text-center pt-5 pb-5">
                                 <i class="fas fa-user-shield fa-2x mb-3"></i>
                                 <h5>Total Client</h5>
-                                <h2></h2>
+                                <h2>{{ total_client }}</h2>
                             </div>
                         </div>
                     </div>
@@ -35,7 +37,7 @@
                             <div class="card-body text-center pt-5 pb-5">
                                 <i class="fas fa-bullhorn fa-2x  mb-3"></i>
                                 <h5>Total Campaigns</h5>
-                                <h2></h2>
+                                <h2>{{ total_campaign }}</h2>
                             </div>
                         </div>
                     </div>
