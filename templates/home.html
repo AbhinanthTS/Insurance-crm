@@ -1,0 +1,238 @@
+{% extends 'layout/navbar.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+<style>
+    h4 {
+
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        margin-top: 40px;
+    }
+
+
+    .insurance-card {
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.4s;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .insurance-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .insurance-card img {
+        height: 220px;
+        object-fit: cover;
+    }
+</style>
+<div class="container">
+    <h4><b>
+            <span style=" color: blue;">ABC </span>INSURANCE</b>
+    </h4>
+
+    <div class="row">
+        <div class="col-sm-6">
+            <h1>Let's find you the <b style="color: red;"> Best Insurance</b></h1>
+
+        </div>
+        <div class="col-sm-6">
+            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active">
+                    </li>
+
+                    <li data-target="#carouselExampleIndicators" data-slide-to="1">
+                    </li>
+
+                </ol>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+
+                        <img src="{% static 'car2.avif' %}" class="d-block w-100" alt="Image 1">
+
+                    </div>
+
+                    <div class="carousel-item">
+
+                        <img src="{% static 'carousel3.avif' %}" class="d-block w-100" alt="Image 2">
+
+                    </div>
+
+                </div>
+
+                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+
+                    <span class="carousel-control-prev-icon"></span>
+
+                </a>
+
+                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+
+                    <span class="carousel-control-next-icon"></span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="insurance-card m-3">
+                    <img src="{% static 'health.jpg' %}" alt="" class="card-img-top">
+                    <div class="p-3">
+                        <h4>Health Insurance</h4>
+                        <p>Complete medical protection for your family.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-sm-4">
+                <div class="insurance-card m-3">
+                    <img src="{% static 'life.avif' %}" alt="" class="card-img-top">
+                    <div class="p-3">
+                        <h4>Life Insurance</h4>
+                        <p>Complete medical protection for your family.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-sm-4">
+                <div class="insurance-card m-3">
+                    <img src="{% static 'home.webp' %}" alt="" class="card-img-top">
+                    <div class="p-3">
+                        <h4>Home Insurance</h4>
+                        <p>Complete medical protection for your family.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="col-sm-4">
+                <div class="insurance-card m-3">
+                    <img src="{% static 'Business.jpg' %}" alt="" class="card-img-top">
+                    <div class="p-3">
+                        <h4>Business Insurance</h4>
+                        <p>Complete medical protection for your family.</p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-sm-4">
+                <div class="insurance-card m-3">
+                    <img src="{% static 'Vehicle.png' %}" alt="" class="card-img-top">
+                    <div class="p-3">
+                        <h4>Vehicle Insurance</h4>
+                        <p>Complete medical protection for your family.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-sm-4">
+                <div class="insurance-card m-3">
+                    <img src="{% static 'Travel.jpg' %}" alt="" class="card-img-top">
+                    <div class="p-3">
+                        <h4>Travel Insurance</h4>
+                        <p>Complete medical protection for your family.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+        <h2 class="text-center mt-5 mb-4"><b> Why Choose Us</b></h2>
+        <div class="row">
+            <div class="col-sm-6">
+                <h4><b>Trusted Company</b></h4>
+
+                <p>
+                    We are a reliable insurance company committed to protecting your future with secure and transparent
+                    insurance services.
+                </p>
+
+            </div>
+
+
+            <div class="col-sm-6">
+                <h4><b>Fast Claim Process</b></h4>
+
+                <p>
+                    Get quick and hassle-free claim approvals with our simple and customer-friendly process.
+                </p>
+
+            </div>
+
+
+
+            <div class="col-sm-6">
+                <h4><b>Affordable Premium Plans</b></h4>
+
+                <p>
+                    Choose from flexible and budget-friendly insurance plans designed for every individual and family.
+                </p>
+
+            </div>
+
+
+
+
+            <div class="col-sm-6">
+                <h4><b>24/7 Customer Support</b></h4>
+
+                <p>
+                    Our dedicated support team is available anytime to help you with policies, claims, and assistance.
+                </p>
+
+            </div>
+
+
+
+
+            <div class="col-sm-6">
+                <h4><b>Secure & Safe</b></h4>
+
+                <p>
+                    Your personal information and insurance details are protected with advanced security systems.
+
+            </div>
+
+
+
+            <div class="col-sm-6">
+                <h4><b>Wide Range of Policies</b></h4>
+
+                <p>
+                    We offer health, life, vehicle, travel, and business insurance under one trusted platform.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+{% endblock %}

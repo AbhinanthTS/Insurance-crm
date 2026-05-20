@@ -1,0 +1,82 @@
+{% extends 'layout/adminNavbar.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+            {% include 'layout/verticalnavAdmin.html' %}
+
+        </div>
+        <div class="col-sm-8">
+            <div class="container-fluid">
+                {% for message in messages %}
+                <h5>
+                    <div class="alert alert-danger mt-5 text-center" style="width: 100%;">
+                        {{ message }}
+
+                    </div>
+                </h5>
+                {% endfor %}
+
+            </div>
+
+            <div class=" table-responsive box-content mt-5">
+                <table class="table table-bordered table-hover text-center">
+                    <tr>
+                        <th>Profile</th>
+                        <th>Username</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Mobile number</th>
+                        <th>Action</th>
+                        <th>clients</th>
+                    </tr>
+                    {% for i in agents %}
+                    <tr>
+                        <td>
+                            <img src="{{ i.profile_image.url }}" alt="" style="width: 80px;height: 90px;"
+                                class="rounded-circle">
+
+
+                        </td>
+                        <td>{{ i.user.username }}</td>
+                        <td>{{ i.user.first_name }}</td>
+                        <td>{{ i.user.last_name }}</td>
+                        <td>{{ i.user.email }}</td>
+                        <td>{{ i.mobile_number }}</td>
+                        <td>
+
+                            <a href="{% url 'edit_agent' i.id %}" class="btn btn-sm btn-primary pl-3 pr-3 mb-1">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_agent' i.id %}" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this agent?');">
+                                Delete
+                            </a>
+
+                        </td>
+                        <td>
+                            <a href="{% url 'clients_agent' i.id %}" class="btn btn-sm btn-success">
+                                 Clients
+                            </a>
+                        </td>
+
+
+
+
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

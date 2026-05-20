@@ -1,0 +1,74 @@
+{% extends 'layout/adminNavbar.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .box{
+        border-radius: 20px;
+    }
+</style>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-4">
+                {% include 'layout/verticalnavAdmin.html' %}
+            </div>
+
+            <div class="col-sm-8">
+                <div class="box shadow mt-5 p-3 ">
+                    <h4 class="text-center mb-4 mt-4">UPDATE PROFILE</h4>
+                <div class="container-fluid">
+                    {% for message in messages %}
+                    <h5>
+                        <div class="alert alert-info mt-5" style="width: 100%; text-align: center;">
+                            {{ message }}
+
+                        </div>
+                    </h5>
+                    {% endfor %}
+
+                </div>
+
+                <form method="POST" onsubmit="return validate()">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" name="username" id="username" value="{{ request.user.username }}" class="form-control">
+                        <span style="color: red;" id="usernameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" id="email" value="{{ request.user.email }}" class="form-control" >
+                        <span style="color: red;" id="emailError"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                           <a href="{% url 'update_adminProfile' %}" class="btn btn-block btn-primary">Update>>></a> 
+                   
+
+                        </div>
+                        <div class="col-sm-6">
+                            <a href="{% url 'adminRestPass' %}" class="btn btn-block btn-danger">Reset Password>>></a>
+                             
+
+
+
+                        </div>
+
+                    </div>
+
+                    
+
+                </form>
+                    
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+{% endblock %}

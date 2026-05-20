@@ -1,0 +1,79 @@
+{% extends 'layout/adminNavbar.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+            {% include 'layout/verticalnavAdmin.html' %}
+
+        </div>
+
+        <div class="col-sm-8">
+            <div class="box mt-5">
+                <h3 class="text-center mb-4">View All Clients</h3>
+
+                <table class="table table-bordered table-hover text-center">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Photo</th>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Address</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for client in clients %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+
+                                <img src="{{ client.profile_image.url }}" width="70" height="70"
+                                    style="border-radius:50%;">
+
+                            </td>
+
+                            <td>{{ client.name }}</td>
+
+                            
+
+                            <td>{{ client.email }}</td>
+
+                            <td>{{ client.mobile_number }}</td>
+
+                            <td>{{ client.address }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

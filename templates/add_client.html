@@ -1,0 +1,383 @@
+{% extends 'layout/agentNavbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .card {
+        border-radius: 20px;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+
+            {% include 'layout/agentVerticalnav.html' %}
+
+        </div>
+        <div class="col-sm-8">
+            <div class="card shadow p-3 mt-5">
+
+                <h3 class="text-center mb-4 mt-3">ADD CLIENT</h3>
+
+                {% for message in messages %}
+
+                <div class="alert alert-info text-center">
+                    {{ message }}
+                </div>
+
+                {% endfor %}
+
+                <form method="POST" action="{% url 'add_client' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 form-group">
+                            <label>Client Name</label>
+
+                            <input type="text" name="client_name" id="client_name" class="form-control"
+                                placeholder="Enter Client Name" required>
+                            <span style="color: red;" id="cnameError"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Email Address</label>
+
+                            <input type="email" name="email" id="email" class="form-control" placeholder="Enter Email"
+                                required>
+                            <span style="color: red;" id="emailError"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Phone Number</label>
+                            <input type="text" name="phone" id="mobileno" class="form-control"
+                                placeholder="Enter Phone Number" required>
+                            <span style="color: red;" id="mnumberError"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Monthly Income</label>
+                            <input type="number" name="income" id="income" class="form-control"
+                                placeholder="Enter Monthly Income" required>
+                            <span style="color: red;" id="incomeError"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Number of Childrens</label>
+
+                            <input type="number" name="childrens" id="childrens" class="form-control"
+                                placeholder="Enter Number of Childrens" required>
+                            <span style="color: red;" id="childrensError"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Any Existing Insurance</label>
+
+                            <input type="text" name="any_insurance" id="insurance" class="form-control"
+                                placeholder="Existing Insurance Details" required>
+                            <span style="color: red;" id="insuranceError"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Aadhar Number</label>
+
+                            <input type="text" name="adharnumber" id="adharnumber" class="form-control"
+                                placeholder="Enter Aadhar Number" required>
+                            <span style="color: red;" id="aadharError"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>PAN Card Number</label>
+
+                            <input type="text" name="pancard" id="pancard" class="form-control"
+                                placeholder="Enter PAN Card Number" required>
+                            <span style="color: red;" id="pancardError"></span>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Profile Image</label>
+                            <input type="file" name="profile_image" id="profile_image" class="form-control">
+                            <span style="color: red;" id="imageError"></span>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Address</label>
+                            <input type="text" name="address" id="address" class="form-control"
+                                placeholder="Enter Address">
+                            <span style="color: red;" id="addressError"></span>
+                        </div>
+
+                        <div class="col-md-12 form-group">
+
+                            <label>Select Campaign</label>
+
+                            <select name="campaign" class="form-control" required>
+
+                                <option value="">
+                                    Choose Campaign
+                                </option>
+
+                                {% for i in campaigns %}
+
+                                <option value="{{ i.id }}">
+                                    {{ i.campaignname }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-5 mt-4">
+                        ADD CLIENT
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<script>
+
+    cname = document.getElementById("client_name");
+    email = document.getElementById("email");
+    mobileno = document.getElementById("mobileno");
+    income = document.getElementById("income");
+    childrens = document.getElementById("childrens");
+    insurance = document.getElementById("insurance");
+    adharnumber = document.getElementById("adharnumber");
+    pancard = document.getElementById("pancard");
+    profile_image = document.getElementById("profile_image");
+    address = document.getElementById("address");
+
+
+    cnameError = document.getElementById("cnameError");
+    emailError = document.getElementById("emailError");
+    mnumberError = document.getElementById("mnumberError");
+    incomeError = document.getElementById("incomeError");
+    childrensError = document.getElementById("childrensError");
+    insuranceError = document.getElementById("insuranceError");
+    aadharError = document.getElementById("aadharError");
+    pancardError = document.getElementById("pancardError");
+    imageError = document.getElementById("imageError");
+    addressError = document.getElementById("addressError");
+
+
+
+    cname.addEventListener("input", validateClientName);
+    email.addEventListener("input", validateEmail);
+    mobileno.addEventListener("input", validateMobile);
+    income.addEventListener("input", validateIncome);
+    childrens.addEventListener("input", validateChildrens);
+    insurance.addEventListener("input", validateInsurance);
+    adharnumber.addEventListener("input", validateAadhar);
+    pancard.addEventListener("input", validatePan);
+    profile_image.addEventListener("change", validateImage);
+    address.addEventListener("input", validateAddress);
+
+
+    function validateClientName() {
+
+        if (cname.value.length < 3) {
+
+            cnameError.textContent =
+                "Client name must be at least 3 characters";
+        }
+
+        else {
+            cnameError.textContent = "";
+        }
+
+    }
+    function validateEmail() {
+
+        emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email.value)) {
+
+            emailError.textContent =
+                "Enter valid email address";
+
+        }
+
+        else {
+
+            emailError.textContent = "";
+
+        }
+
+    }
+
+    function validateMobile() {
+
+        mobilePattern = /^[6-9][0-9]{9}$/;
+
+        if (!mobilePattern.test(mobileno.value)) {
+
+            mnumberError.textContent =
+                "Mobile number must be 10 digits";
+
+        }
+
+        else {
+
+            mnumberError.textContent = "";
+
+        }
+
+    }
+    function validateIncome() {
+
+        if (income.value <= 0) {
+
+            incomeError.textContent =
+                "Income must be greater than 0";
+
+        }
+
+        else {
+
+            incomeError.textContent = "";
+
+        }
+
+    }
+
+
+    function validateChildrens() {
+
+        if (childrens.value < 0) {
+
+            childrensError.textContent =
+                "Invalid childrens count";
+        }
+
+        else {
+               childrensError.textContent = "";
+
+        }
+
+    }
+
+    function validateInsurance() {
+
+        if (insurance.value == "") {
+
+            insuranceError.textContent =
+                "Enter insurance details";
+
+        }
+
+        else {
+
+            insuranceError.textContent = "";
+        }
+
+    }
+    function validateAadhar() {
+        aadharPattern = /^[0-9]{12}$/;
+        if (!aadharPattern.test(adharnumber.value)) {
+            aadharError.textContent =
+                "Aadhar number must be 12 digits";
+        }
+
+        else {
+
+            aadharError.textContent = "";
+        }
+
+    }
+    function validatePan() {
+        pancard.value = pancard.value.toUpperCase();
+        panPattern = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+        if (!panPattern.test(pancard.value)) {
+
+            pancardError.textContent =
+                "Enter valid PAN card number " ;
+        }
+
+        else {
+
+            pancardError.textContent = "";
+
+        }
+
+    }
+
+    function validateImage() {
+
+        if (profile_image.value == "") {
+
+            imageError.textContent =
+                "Please upload profile image";
+
+        }
+        else {
+            imageError.textContent = "";
+
+        }
+    }
+
+    function validateAddress() {
+
+        if (address.value.length < 5) {
+
+            addressError.textContent =
+                "Address must be at least 5 characters";
+
+        }else {
+            addressError.textContent = "";
+
+        }
+    }
+
+    function validate() {
+
+        validateClientName();
+        validateEmail();
+        validateMobile();
+        validateIncome();
+        validateChildrens();
+        validateInsurance();
+        validateAadhar();
+        validatePan();
+        validateImage();
+        validateAddress();
+
+        if (
+            cnameError.textContent == "" &&
+            emailError.textContent == "" &&
+            mnumberError.textContent == "" &&
+            incomeError.textContent == "" &&
+            childrensError.textContent == "" &&
+            insuranceError.textContent == "" &&
+            aadharError.textContent == "" &&
+            pancardError.textContent == "" &&
+            imageError.textContent == "" &&
+            addressError.textContent == ""
+        ) {
+
+            return true;
+
+        }
+
+        else {
+
+            return false;
+
+        }
+
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'layout/agentNavbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+
+            {% include 'layout/agentVerticalnav.html' %}
+
+        </div>
+        <div class="col-sm-8">
+            <div class="box-content mt-5 ">
+
+
+                <h3><b>AGENT DASHBOARD</b></h3>
+
+                <div class="row mb-5 mt-5 pt-3">
+                    <div class="col-md-4 mb-4 ">
+                        <div class="card text-white bg-primary shadow h-100">
+                            <div class="card-body text-center pt-5 pb-5">
+                                <i class="fas fa-user-shield fa-2x mb-3"></i>
+                                <h5>Total Client</h5>
+                                <h2></h2>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4 mb-4">
+                        <div class="card text-white bg-primary shadow h-100">
+                            <div class="card-body text-center pt-5 pb-5">
+                                <i class="fas fa-bullhorn fa-2x  mb-3"></i>
+                                <h5>Total Campaigns</h5>
+                                <h2></h2>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+    
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'layout/agentNavbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <div class="col-sm-4">
+            {% include 'layout/agentVerticalnav.html' %}
+        </div>
+
+        <div class="col-sm-8">
+
+            <div class="card shadow p-4 mt-5">
+
+                <h3 class="text-center mb-4">VIEW ALL CLIENTS</h3>
+                {% for message in messages %}
+
+                <div class="alert alert-info text-center">
+                    {{ message }}
+                </div>
+
+                {% endfor %}
+
+                <table class="table table-bordered table-hover text-center">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>#</th>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Income</th>
+                            <th>Campaign</th>
+                            <th>Action</th>
+                            <th>All Details</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for client in clients %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>{{ client.name }}</td>
+
+                            <td>{{ client.email }}</td>
+
+                            <td>{{ client.mobile_number }}</td>
+
+                            <td>{{ client.income }}</td>
+
+
+                            <td>{{ client.campaign.campaignname }}</td>
+
+                            <td>
+                                <a href="{% url 'edit_client' client.id %}"
+                                    class="btn btn-sm btn-success pl-3 pr-3 mb-1">Edit</a><br>
+                                <a href="{% url 'delete_client' client.id %}" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                            <td><a href="{% url 'clientAllDetails' client.id %}" class="btn btn-sm btn-info">More>></a>
+                            </td>
+
+                        </tr>
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="text-center text-danger fw-bold">
+                                No Clients Available
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends 'layout/adminNavbar.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .box-content{
+        border-radius: 20px;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+
+            {% include 'layout/verticalnavAdmin.html' %}
+
+        </div>
+
+        <div class="col-sm-8 main-box ">
+            <div class="box-content mt-5  shadow p-3">
+                <h2 class="form-header text-center">Reset Password</h2>
+                <div class="container-fluid">
+                    {% for message in messages %}
+                    <h5>
+                        <div class="alert alert-info mt-5" style="width: 100%; text-align: center;">
+                            {{ message }}
+
+                        </div>
+                    </h5>
+                    {% endfor %}
+
+                </div>
+
+
+                <form action="{% url 'adminRestPass' %}" method="post" onsubmit="return validate()">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password:</label>
+                        <input type="password" class="form-control" id="current_password" name="current_password"
+                            placeholder="Enter current password">
+                        <span style="color: red;" id="cpassError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password:</label>
+                        <input type="password" class="form-control" id="new_password" name="new_password"
+                            placeholder="Enter new password">
+                        <span style="color: red;" id="newpassError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password:</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password"
+                            placeholder="Confirm new password">
+                        <span style="color: red;" id="confirmpassError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block mb-5   btn-reset">Reset Password</button>
+                </form>
+
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<script>
+/* Get inputs */
+current_password = document.getElementById("current_password");
+new_password = document.getElementById("new_password");
+confirm_password = document.getElementById("confirm_password");
+
+/* Get error spans */
+cpassError = document.getElementById("cpassError");
+newpassError = document.getElementById("newpassError");
+confirmpassError = document.getElementById("confirmpassError");
+
+/* Add event listeners */
+current_password.addEventListener("input", validateCurrentPassword);
+new_password.addEventListener("input", validateNewPassword);
+confirm_password.addEventListener("input", validateConfirmPassword);
+
+function validateCurrentPassword() {
+    if (current_password.value.length < 1) {
+        cpassError.textContent = "Current password is required";
+    } else {
+        cpassError.textContent = "";
+    }
+}
+
+function validateNewPassword() {
+    password = new_password.value;
+
+    if (password.length < 6) {
+        newpassError.textContent = "Password must be at least 6 characters";
+    }
+    else if (!/[A-Z]/.test(password)) {
+        newpassError.textContent = "Must contain at least one uppercase letter";
+    }
+    else if (!/[0-9]/.test(password)) {
+        newpassError.textContent = "Must contain at least one number";
+    }
+    else if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+
+        newpassError.textContent = "Must contain at least one special character";
+    }
+    else {
+        newpassError.textContent = "";
+    }
+}
+
+function validateConfirmPassword() {
+    if (confirm_password.value !== new_password.value) {
+        confirmpassError.textContent = "Passwords do not match";
+    } else {
+        confirmpassError.textContent = "";
+    }
+}
+</script>
+
+
+{% endblock %}

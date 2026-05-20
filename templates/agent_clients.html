@@ -1,0 +1,77 @@
+{% extends 'layout/adminNavbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    
+
+    h3 {
+        text-align: center;
+    }
+</style>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+            {% include 'layout/verticalnavAdmin.html' %}
+
+        </div>
+
+        <div class="col-sm-8">
+            <div class="box-form p-3 shadow mt-5">
+                <div class="container-fluid">
+                    {% for message in messages %}
+                    <h5>
+                        <div class="alert alert-danger mt-5 text-center" style="width: 100%;">
+                            {{ message }}
+
+                        </div>
+                    </h5>
+                    {% endfor %}
+
+                </div>
+                <h3><b>View all clients</b></h3>
+
+                <div class="table-responsive mt-4">
+                    <table class="table table-bordered table-hover text-center">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Client Name</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Campaign</th>
+                                <th>Created Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for client in clients %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ client.name }}</td>
+                                <td>{{ client.email }}</td>
+                                <td>{{ client.mobile_number }}</td>
+                                <td>{{ client.campaign.campaignname }}</td>
+                                <td>{{ client.created_at }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-danger">
+                                    No clients found for this agent
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

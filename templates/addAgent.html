@@ -1,0 +1,269 @@
+{% extends 'layout/adminNavbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .box-form {
+        width: 100%;
+        max-width: 600px;
+        margin-top: 60px;
+        margin-bottom: 90px;
+        border-radius: 20px;
+
+    }
+
+    h3 {
+        text-align: center;
+    }
+</style>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+            {% include 'layout/verticalnavAdmin.html' %}
+
+        </div>
+
+        <div class="col-sm-8">
+            <div class="box-form p-3 shadow">
+                <div class="container-fluid">
+                    {% for message in messages %}
+                    <h5>
+                        <div class="alert alert-danger mt-5 text-center" style="width: 100%;">
+                            {{ message }}
+
+                        </div>
+                    </h5>
+                    {% endfor %}
+
+                </div>
+                <h3><b>Add Agent</b></h3>
+                <form action="{% url 'addAgent1' %}" method="post" enctype="multipart/form-data"
+                    onsubmit="return validate()">
+                    {% csrf_token %}
+
+                    <div class="form-group ">
+                        <label for="">Username:</label>
+                        <input type="text" name="username" id="username" placeholder="Enter Username"
+                            class="form-control">
+                        <span style="color: red;" id="usernameError"></span>
+
+                    </div>
+                    <div class="form-group">
+                        <label for="">First Name:</label>
+                        <input type="text" name="fname" id="fname" placeholder="Enter First Name" class="form-control">
+                        <span style="color: red;" id="fnameError"></span>
+
+
+                    </div>
+                    <div class="form-group">
+                        <label for="">Last Name:</label>
+                        <input type="text" name="lname" id="lname" placeholder="Enter Last Name" class="form-control">
+                        <span style="color: red;" id="lnameError"></span>
+
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Email:</label>
+                        <input type="email" name="email" id="email" placeholder="Enter Email" class="form-control">
+                        <span style="color: red;" id="emailError"></span>
+
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Mobile Number:</label>
+                        <input type="text" name="mobileno" id="mobileno" placeholder="Enter Email" class="form-control">
+                        <span style="color: red;" id="mnumberError"></span>
+
+
+                    </div>
+
+                    <!-- value=2 -->
+                    <div class="form-group">
+                        <input type="hidden" id="exampleInputPassword" name="text" class="form-control" value="2">
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Profile Image</label>
+                        <input type="file" class="form-control" id="profile_image" name="profile_image">
+                        <span style="color: red;" id="imageError"></span>
+
+
+                    </div>
+
+                    <button type="submit" class="btn btn-block btn-danger mb-5">Add Agent</button>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    username = document.getElementById("username");
+    fname = document.getElementById("fname");
+    lname = document.getElementById("lname");
+    email = document.getElementById("email");
+    mobileno = document.getElementById("mobileno");
+    profile_image = document.getElementById("profile_image");
+
+
+    usernameError = document.getElementById("usernameError");
+    fnameError = document.getElementById("fnameError");
+    lnameError = document.getElementById("lnameError");
+    emailError = document.getElementById("emailError");
+    mnumberError = document.getElementById("mnumberError");
+    imageError = document.getElementById("imageError");
+
+    username.addEventListener("input", validateUsername);
+    fname.addEventListener("input", validateFname);
+    lname.addEventListener("input", validateLname);
+    email.addEventListener("input", validateEmail);
+    mobileno.addEventListener("input", validateMobile);
+    profile_image.addEventListener("change", validateImage);
+
+
+
+    function validateUsername() {
+        if (username.value.length < 3) {
+
+            usernameError.textContent =
+                "Username must be at least 3 characters";
+        }
+
+        else {
+
+            usernameError.textContent = "";
+
+        }
+    }
+
+
+    function validateFname() {
+
+        if (fname.value == "") {
+            fnameError.textContent =
+                "First name is required";
+
+        }
+
+        else {
+            fnameError.textContent = "";
+        }
+
+    }
+
+
+
+
+    function validateLname() {
+        if (lname.value == "") {
+
+            lnameError.textContent =
+                "Last name is required";
+
+        }
+
+        else {
+
+            lnameError.textContent = "";
+
+        }
+
+    }
+
+
+    function validateEmail() {
+
+        emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value)) {
+
+            emailError.textContent =
+                "Enter valid email address";
+        }
+
+        else {
+
+            emailError.textContent = "";
+        }
+
+    }
+
+
+
+
+    function validateMobile() {
+        mobilePattern = /^[6-9][0-9]{9}$/;
+
+        if (!mobilePattern.test(mobileno.value)) {
+
+            mnumberError.textContent =
+                "Mobile number must be 10 digits";
+
+        }
+
+        else {
+
+            mnumberError.textContent = "";
+
+        }
+
+    }
+    function validateImage() {
+
+        if (profile_image.value == "") {
+
+            imageError.textContent =
+                "Please upload profile image";
+
+        }
+        else {
+
+            imageError.textContent = "";
+
+        }
+
+    }
+
+    function validate() {
+
+        validateUsername();
+        validateFname();
+        validateLname();
+        validateEmail();
+        validateMobile();
+        validateImage();
+
+        if (
+            usernameError.textContent == "" &&
+            fnameError.textContent == "" &&
+            lnameError.textContent == "" &&
+            emailError.textContent == "" &&
+            mnumberError.textContent == "" &&
+            imageError.textContent == ""
+        ) {
+
+            return true;
+
+        }
+
+        else {
+
+            return false;
+
+        }
+
+    }
+
+</script>
+{% endblock %}

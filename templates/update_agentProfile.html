@@ -1,0 +1,108 @@
+{% extends 'layout/agentNavbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    
+
+    h3 {
+        text-align: center;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-4">
+
+            {% include 'layout/agentVerticalnav.html' %}
+
+        </div>
+        <div class="col-sm-8">
+
+            <div class="card shadow p-3 mt-5">
+                <h3>Edit Profile</h3>
+                <form method="POST" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <div class="text-center form-group">
+
+                        {% if agent.profile_image %}
+
+                        <img src="{{ agent.profile_image.url }}" width="140" height="140" style="border-radius:50%; object-fit:cover;">
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+
+                            <label>First Name</label>
+
+                            <input type="text" name="first_name" value="{{ agent.user.first_name }}"
+                                class="form-control" required>
+
+                        </div>
+
+                        <div class="col-md-6 form-group">
+
+                            <label>Last Name</label>
+
+                            <input type="text" name="last_name" value="{{ agent.user.last_name }}" class="form-control"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Username</label>
+
+                        <input type="text" name="username" value="{{ agent.user.username }}" class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Email</label>
+
+                        <input type="email" name="email" value="{{ agent.user.email }}" class="form-control" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Mobile Number</label>
+
+                        <input type="text" name="mobile_number" value="{{ agent.mobile_number }}" class="form-control"
+                            required>
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Profile Photo</label>
+
+                        <input type="file" name="profile_image" class="form-control">
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-5">
+
+                        Update Profile
+
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
